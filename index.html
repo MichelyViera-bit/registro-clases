@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registro · Clases gratuitas MorganoMedic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F7F5; --card:#FFFFFF; --ink:#1D2734; --muted:#6B7280; --line:#E5E7EB;
+  --accent:#20807C; --mint:#48E5C2; --night:#17212D;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:24px 16px}
+.card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(29,39,52,.08)}
+header{background:var(--night);color:#FFFFFF;padding:28px 24px 24px;border-bottom:4px solid var(--mint)}
+header img{display:block;width:190px;max-width:70%;height:auto;margin-bottom:22px}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+h1{margin:0;font:700 26px/1.25 "Poppins",sans-serif;text-wrap:balance}
+.tag{display:inline-block;margin:12px 0 0;border:1px solid var(--mint);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.cuerpo{padding:24px}
+form{display:flex;flex-direction:column;gap:18px}
+.campo{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;font-weight:600}
+input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:inherit;color:var(--ink);background:var(--card)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+button{height:52px;border:0;border-radius:8px;background:var(--accent);color:#FFFFFF;font:600 16px "Poppins",sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.nota{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.error{margin:0;background:#FEF2F2;border:1px solid #DC2626;border-radius:8px;padding:10px 12px;font-size:14px}
+.listo{text-align:center;padding:12px 0}
+.listo svg{width:56px;height:56px;color:var(--accent)}
+.listo h2{margin:12px 0 6px;font:600 21px "Poppins",sans-serif}
+.listo p{margin:0;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <img src="https://ruicbsutwhajgeuolvms.supabase.co/storage/v1/object/public/Imagenes/Logos/LogoBlancoLlamita1.png" alt="MorganoMedic">
+    <p class="eyebrow">Clases gratuitas</p>
+    <h1>Registro de participantes</h1>
+    <p class="tag" id="tag" hidden></p>
+  </header>
+  <div class="cuerpo">
+    <form id="registro" method="POST" target="destino" action="https://docs.google.com/forms/d/e/1FAIpQLSeDM3rodX_rqfho254OXH8hqS8pbNUP9sH1M2671TXbfCFNSw/formResponse">
+      <div class="campo">
+        <label for="nombre">Nombre y apellido</label>
+        <input id="nombre" name="entry.1085422141" autocomplete="name" required maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="celular">Celular (WhatsApp)</label>
+        <input id="celular" name="entry.1176672339" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{9,16}" title="Escribe tu número de celular, al menos 9 dígitos" maxlength="16">
+      </div>
+      <div class="campo">
+        <label for="carrera">Carrera</label>
+        <input id="carrera" name="entry.1684009153" required maxlength="60">
+      </div>
+      <div class="campo" id="campo-programa">
+        <label for="programa">Programa</label>
+        <select id="programa" name="entry.1120639932" required>
+          <option value="">Elige tu programa</option>
+          <option>SERUMS</option>
+          <option>Residentado</option>
+          <option>ENAM</option>
+        </select>
+      </div>
+      <div class="campo" id="campo-clase">
+        <label for="clase">Clase</label>
+        <select id="clase" name="entry.1985063158" required>
+          <option value="">Elige la clase</option>
+          <option>Clase 1 - inicio</option>
+          <option>Clase 1 - final</option>
+          <option>Clase 2 - inicio</option>
+          <option>Clase 2 - final</option>
+          <option>Clase 3 - inicio</option>
+          <option>Clase 3 - final</option>
+          <option>Simulacro</option>
+        </select>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" id="enviar">Registrarme</button>
+      <p class="nota">Usaremos tu número para escribirte o llamarte sobre tu preparación.</p>
+    </form>
+    <div class="listo" id="listo" role="status" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      <h2>Registro enviado</h2>
+      <p>Ya puedes volver a la clase.</p>
+    </div>
+  </div>
+</main>
+<iframe name="destino" id="destino" title="Envío del registro" hidden></iframe>
+<script>
+(function () {
+  "use strict";
+  // Link por clase: ?p=serums&c=1i  (1i, 1f, 2i, 2f, 3i, 3f, sim)
+  var PROGRAMAS = { serums: "SERUMS", residentado: "Residentado", enam: "ENAM" };
+  var CLASES = { "1i": "Clase 1 - inicio", "1f": "Clase 1 - final", "2i": "Clase 2 - inicio", "2f": "Clase 2 - final", "3i": "Clase 3 - inicio", "3f": "Clase 3 - final", "sim": "Simulacro" };
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var programa = PROGRAMAS[(q.get("p") || "").toLowerCase()];
+  var clase = CLASES[(q.get("c") || "").toLowerCase()];
+  if (programa) { $("programa").value = programa; $("campo-programa").hidden = true; }
+  if (clase) { $("clase").value = clase; $("campo-clase").hidden = true; }
+  var partes = [programa, clase ? clase.split(" - ")[0] : ""].filter(Boolean);
+  if (partes.length) { $("tag").textContent = partes.join(" · "); $("tag").hidden = false; }
+
+  var enviando = false, reloj = null;
+  $("registro").addEventListener("submit", function (ev) {
+    $("error").hidden = true;
+    if (!navigator.onLine) {
+      ev.preventDefault();
+      $("error").textContent = "No tienes internet. Conéctate y vuelve a tocar «Registrarme».";
+      $("error").hidden = false;
+      return;
+    }
+    enviando = true;
+    $("enviar").disabled = true;
+    $("enviar").textContent = "Enviando…";
+    reloj = setTimeout(function () {
+      enviando = false;
+      $("enviar").disabled = false;
+      $("enviar").textContent = "Registrarme";
+      $("error").textContent = "No pudimos confirmar tu registro. Inténtalo otra vez.";
+      $("error").hidden = false;
+    }, 12000);
+  });
+  $("destino").addEventListener("load", function () {
+    if (!enviando) return;
+    clearTimeout(reloj);
+    $("registro").hidden = true;
+    $("listo").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
