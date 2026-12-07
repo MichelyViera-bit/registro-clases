@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pasos de las clases gratis</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
+<style>
+/* Una columna para celular: programa y ronda arriba, tarjeta oscura con el paso que sigue, y la lista por bloques. */
+:root{
+  --bg:#F4F7F5; --card:#FFFFFF; --ink:#1D2734; --muted:#6B7280; --line:#E5E7EB;
+  --accent:#20807C; --mint:#48E5C2; --night:#17212D; --on-night:#FFFFFF;
+  --aviso-bg:#FFF5F5; --aviso-line:#FF6B6B;
+  --display:"Poppins","Inter",sans-serif; --body:"Inter",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:16px}
+header{border-bottom:3px solid var(--mint);padding-bottom:12px}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font:700 28px/1.2 var(--display);text-wrap:balance}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;font:600 14px/1.2 var(--display)}
+.tab[aria-pressed="true"]{background:var(--mint);border-color:var(--mint)}
+.ronda{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ronda select{flex:1 1 200px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:600;font-size:13.5px;line-height:1.2;text-decoration:none;color:var(--ink);display:inline-block;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--mint);border-color:var(--mint)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.nueva{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.nueva[hidden]{display:none}
+.nueva label{flex:1 1 100%;font-size:13px;font-weight:600}
+.nueva input{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--card)}
+.sigue{background:var(--night);color:var(--on-night);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sigue .k{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.sigue .p{margin:0;font:600 19px/1.35 var(--display);text-wrap:balance}
+.sigue .acc{display:flex;gap:8px;flex-wrap:wrap}
+.barra{height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--mint)}
+.total{margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+.bloque{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bloque h2{margin:0;display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font:600 15px/1.3 var(--display);border-bottom:1px solid var(--line)}
+.bloque h2 span{font:600 13px var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li label{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+li input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+li .t{display:block}
+li .cuando{display:block;font-size:12px;color:var(--muted)}
+li.hecho .t{text-decoration:line-through;color:var(--muted)}
+.aviso{margin:0;background:var(--aviso-bg);border:1px solid var(--aviso-line);border-radius:10px;padding:10px 12px;font-size:14px}
+.aviso input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card)}
+.estado{margin:0;text-align:center;padding:32px 8px}
+.pie{margin:0;font-size:13px;color:var(--muted);text-align:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">MorganoMedic</p>
+    <h1>Clases gratis</h1>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Programa"></nav>
+  <div class="ronda">
+    <select id="ronda" aria-label="Ronda" hidden></select>
+    <button type="button" class="btn" id="btn-nueva" hidden>Nueva ronda</button>
+  </div>
+  <form class="nueva" id="form-nueva" hidden>
+    <label for="nombre-ronda">Nombre de la ronda (las fechas bastan)</label>
+    <input id="nombre-ronda" maxlength="60" placeholder="14 al 20 de diciembre" autocomplete="off">
+    <button type="submit" class="btn main">Crear</button>
+    <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+  </form>
+  <div class="aviso" id="aviso" role="status" hidden></div>
+  <main id="lista" style="display:flex;flex-direction:column;gap:14px"><p class="estado">Cargando los pasos…</p></main>
+  <p class="pie">Las marcas se guardan solo en este navegador.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var REGISTRO = "https://michelyviera-bit.github.io/registro-clases/";
+  var CODIGOS = { "Clase 1 - inicio": "1i", "Clase 1 - final": "1f", "Clase 2 - inicio": "2i", "Clase 2 - final": "2f", "Clase 3 - inicio": "3i", "Clase 3 - final": "3f", "Simulacro": "sim" };
+  // Esta página es pública: no lleva el link de la hoja, solo una búsqueda en tu propio Drive.
+  var HOJA = "https://drive.google.com/drive/search?q=Registro%20clases%20gratis";
+  var PROGRAMAS = ["SERUMS", "Residentado", "ENAM"];
+  var REC = "Enviar el recordatorio con el link de la clase";
+  var INI = "Al inicio: enviar el link de registro";
+  var FIN = "Al final: enviar el link de registro";
+  var BLOQUES = [
+    { nombre: "Antes", pasos: [
+      ["grupo", "Armar el grupo"], ["horario", "Revisar el horario"],
+      ["pauta", "Pautear la imagen"], ["enviar", "Enviar el horario al grupo"] ] },
+    { nombre: "Clase 1 · Aula virtual", pasos: [
+      ["c1rec", REC], ["c1ini", INI, "Clase 1 - inicio"],
+      ["c1tema", "Explicar el aula virtual"], ["c1fin", FIN, "Clase 1 - final"] ] },
+    { nombre: "Clase 2 · Tema y venta", pasos: [
+      ["c2rec", REC], ["c2ini", INI, "Clase 2 - inicio"], ["c2tema", "Dar el tema"],
+      ["c2venta", "Vender"], ["c2fin", FIN, "Clase 2 - final"] ] },
+    { nombre: "Clase 3 · Tema", pasos: [
+      ["c3rec", REC], ["c3ini", INI, "Clase 3 - inicio"],
+      ["c3tema", "Dar el tema"], ["c3fin", FIN, "Clase 3 - final"] ] },
+    { nombre: "Cierre", pasos: [
+      ["sim", "Tomar el simulacro", "Simulacro"],
+      ["llamar", "Llamar a los registrados y anotar el resultado", null, true] ] }
+  ];
+  var TODOS = [];
+  BLOQUES.forEach(function (b) { b.pasos.forEach(function (p) { TODOS.push({ id: p[0], texto: p[1], momento: p[2], hoja: p[3], bloque: b.nombre }); }); });
+
+  var CLAVE = "clases.rondas.v1";
+  var ANTES = "2026-12-07T20:02:00.000Z";
+  var INICIALES = [
+    { id: "serums-2026-12-07", programa: "SERUMS", nombre: "7 al 13 de diciembre", creada: 1, p_grupo: ANTES, p_horario: ANTES, p_pauta: ANTES, p_enviar: ANTES },
+    { id: "residentado-1", programa: "Residentado", nombre: "Primera ronda", creada: 1 },
+    { id: "enam-1", programa: "ENAM", nombre: "Primera ronda", creada: 1 }
+  ];
+  var rondas = cargarRondas();
+  var programa = leer("clases.programa");
+  if (PROGRAMAS.indexOf(programa) < 0) programa = "SERUMS";
+  var elegida = {};
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, texto) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function cargarRondas() {
+    try {
+      var l = JSON.parse(localStorage.getItem("clases.rondas.v1"));
+      if (Array.isArray(l) && l.length) return l;
+    } catch (e) {}
+    return INICIALES;
+  }
+  function grabar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(rondas)); sinAviso(); }
+    catch (e) { aviso("Este navegador no deja guardar las marcas. Si es una ventana privada, abre la página en una normal."); }
+  }
+
+  function deprograma() {
+    return rondas.filter(function (r) { return r.programa === programa; })
+      .sort(function (a, b) { return (Number(b.creada) || 0) - (Number(a.creada) || 0); });
+  }
+  function rondaActual() {
+    var l = deprograma();
+    return l.filter(function (r) { return r.id === elegida[programa]; })[0] || l[0] || null;
+  }
+  function valor(r, id) {
+    var v = r["p_" + id];
+    return typeof v === "string" ? v : "";
+  }
+  function cuando(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return "Hecho el " + d.toLocaleString("es-PE", { weekday: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function aviso(texto, link) {
+    var a = $("aviso");
+    a.replaceChildren(document.createTextNode(texto));
+    if (link) {
+      var i = el("input");
+      i.id = "link-manual"; i.readOnly = true; i.value = link;
+      i.setAttribute("aria-label", "Link de registro");
+      a.append(i);
+      a.hidden = false;
+      i.focus(); i.select();
+    }
+    a.hidden = false;
+  }
+  function sinAviso() { $("aviso").hidden = true; }
+
+  function botonLink(momento) {
+    var url = REGISTRO + "?p=" + programa.toLowerCase() + "&c=" + CODIGOS[momento];
+    var b = el("button", "btn", "Copiar link");
+    b.type = "button";
+    b.title = "Copiar el link de registro: " + programa + ", " + momento;
+    b.addEventListener("click", function () {
+      var fallo = function () { aviso("No se pudo copiar solo. Copia este link:", url); };
+      try {
+        navigator.clipboard.writeText(url).then(function () {
+          sinAviso();
+          b.textContent = "Copiado";
+          setTimeout(function () { b.textContent = "Copiar link"; }, 1800);
+        }, fallo);
+      } catch (e) { fallo(); }
+    });
+    return b;
+  }
+  function botonHoja() {
+    var a = el("a", "btn", "Buscar registros");
+    a.href = HOJA; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function marcar(r, id, hecho) {
+    r["p_" + id] = hecho ? new Date().toISOString() : "";
+    grabar();
+    pintar();
+  }
+
+  function pintar() {
+    var tabs = $("tabs");
+    tabs.replaceChildren();
+    PROGRAMAS.forEach(function (p) {
+      var b = el("button", "tab", p);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(p === programa));
+      b.addEventListener("click", function () {
+        programa = p; guardar("clases.programa", p);
+        $("form-nueva").hidden = true; sinAviso(); pintar();
+      });
+      tabs.append(b);
+    });
+
+    var lista = $("lista");
+    var r = rondaActual();
+    var sel = $("ronda");
+    sel.replaceChildren();
+    deprograma().forEach(function (x) {
+      var o = el("option", null, "Ronda: " + (x.nombre || "sin nombre"));
+      o.value = x.id; o.selected = r && x.id === r.id;
+      sel.append(o);
+    });
+    sel.hidden = !r;
+    $("btn-nueva").hidden = false;
+
+    var foco = document.activeElement && document.activeElement.id;
+    lista.replaceChildren();
+    if (!r) {
+      lista.append(el("p", "estado", "Todavía no hay una ronda de " + programa + ". Toca «Nueva ronda» para empezar."));
+      return;
+    }
+
+    var hechos = TODOS.filter(function (p) { return valor(r, p.id); }).length;
+    var sig = TODOS.filter(function (p) { return !valor(r, p.id); })[0];
+    var s = el("section", "sigue");
+    s.append(el("p", "k", sig ? "Sigue · " + sig.bloque : "Ronda completa"));
+    s.append(el("p", "p", sig ? sig.texto : "Hiciste los " + TODOS.length + " pasos."));
+    if (sig) {
+      var acc = el("div", "acc");
+      var ok = el("button", "btn main", "Ya lo hice");
+      ok.type = "button"; ok.id = "ya";
+      ok.addEventListener("click", function () { marcar(r, sig.id, true); });
+      acc.append(ok);
+      if (sig.momento) acc.append(botonLink(sig.momento));
+      if (sig.hoja) acc.append(botonHoja());
+      s.append(acc);
+    }
+    var barra = el("div", "barra");
+    var relleno = el("i");
+    relleno.style.width = Math.round(hechos / TODOS.length * 100) + "%";
+    barra.append(relleno);
+    s.append(barra, el("p", "total", hechos + " de " + TODOS.length + " pasos"));
+    lista.append(s);
+
+    var n = 0;
+    BLOQUES.forEach(function (b) {
+      var sec = el("section", "bloque");
+      var h = el("h2", null, b.nombre);
+      var listos = b.pasos.filter(function (p) { return valor(r, p[0]); }).length;
+      h.append(el("span", null, listos + "/" + b.pasos.length));
+      var ol = el("ol");
+      b.pasos.forEach(function (p) {
+        n += 1;
+        var v = valor(r, p[0]);
+        var li = el("li", v ? "hecho" : "");
+        var lab = el("label");
+        var chk = el("input");
+        chk.type = "checkbox"; chk.id = "paso-" + p[0]; chk.checked = !!v;
+        chk.addEventListener("change", function () { marcar(r, p[0], chk.checked); });
+        var tx = el("span");
+        tx.append(el("span", "t", n + ". " + p[1]));
+        if (v) tx.append(el("span", "cuando", cuando(v)));
+        lab.append(chk, tx);
+        li.append(lab);
+        if (p[2]) li.append(botonLink(p[2]));
+        if (p[3]) li.append(botonHoja());
+        ol.append(li);
+      });
+      sec.append(h, ol);
+      lista.append(sec);
+    });
+    if (foco && $(foco)) $(foco).focus({ preventScroll: true });
+  }
+
+  $("ronda").addEventListener("change", function () { elegida[programa] = this.value; pintar(); });
+  $("btn-nueva").addEventListener("click", function () {
+    $("form-nueva").hidden = false; $("nombre-ronda").value = ""; $("nombre-ronda").focus();
+  });
+  $("btn-cancelar").addEventListener("click", function () { $("form-nueva").hidden = true; });
+  $("form-nueva").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nombre = $("nombre-ronda").value.trim();
+    if (!nombre) { $("nombre-ronda").focus(); return; }
+    $("form-nueva").hidden = true;
+    var nueva = { id: "r" + Date.now(), programa: programa, nombre: nombre, creada: Date.now() };
+    rondas.push(nueva);
+    elegida[programa] = nueva.id;
+    grabar();
+    pintar();
+  });
+
+  pintar();
+})();
+</script>
+</body>
+</html>
