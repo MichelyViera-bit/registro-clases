@@ -56,8 +56,16 @@ button:disabled{opacity:.6;cursor:wait}
         <input id="nombre" name="entry.1085422141" autocomplete="name" required maxlength="80">
       </div>
       <div class="campo">
+        <label for="dni">DNI</label>
+        <input id="dni" name="entry.1508353017" inputmode="numeric" required pattern="[0-9]{8,9}" title="Escribe tu DNI (8 números) o tu carné de extranjería (9 números)" maxlength="9">
+      </div>
+      <div class="campo">
         <label for="celular">Celular (WhatsApp)</label>
         <input id="celular" name="entry.1176672339" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{9,16}" title="Escribe tu número de celular, al menos 9 dígitos" maxlength="16">
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="entry.1296810841" type="email" autocomplete="email" required maxlength="80">
       </div>
       <div class="campo">
         <label for="carrera">Carrera</label>
@@ -87,7 +95,7 @@ button:disabled{opacity:.6;cursor:wait}
       </div>
       <p class="error" id="error" role="alert" hidden></p>
       <button type="submit" id="enviar">Registrarme</button>
-      <p class="nota">Usaremos tu número para escribirte o llamarte sobre tu preparación.</p>
+      <p class="nota">Usaremos tus datos para registrar tu participación y escribirte o llamarte sobre tu preparación.</p>
     </form>
     <div class="listo" id="listo" role="status" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
