@@ -56,43 +56,16 @@ button:disabled{opacity:.6;cursor:wait}
         <input id="nombre" name="entry.1085422141" autocomplete="name" required maxlength="80">
       </div>
       <div class="campo">
-        <label for="dni">DNI</label>
-        <input id="dni" name="entry.1508353017" inputmode="numeric" required pattern="[0-9]{8,9}" title="Escribe tu DNI (8 números) o tu carné de extranjería (9 números)" maxlength="9">
-      </div>
-      <div class="campo">
         <label for="celular">Celular (WhatsApp)</label>
         <input id="celular" name="entry.1176672339" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{9,16}" title="Escribe tu número de celular, al menos 9 dígitos" maxlength="16">
-      </div>
-      <div class="campo">
-        <label for="correo">Correo electrónico</label>
-        <input id="correo" name="entry.1296810841" type="email" autocomplete="email" required maxlength="80">
       </div>
       <div class="campo">
         <label for="carrera">Carrera</label>
         <input id="carrera" name="entry.1684009153" required maxlength="60">
       </div>
-      <div class="campo" id="campo-programa">
-        <label for="programa">Programa</label>
-        <select id="programa" name="entry.1120639932" required>
-          <option value="">Elige tu programa</option>
-          <option>SERUMS</option>
-          <option>Residentado</option>
-          <option>ENAM</option>
-        </select>
-      </div>
-      <div class="campo" id="campo-clase">
-        <label for="clase">Clase</label>
-        <select id="clase" name="entry.1985063158" required>
-          <option value="">Elige la clase</option>
-          <option>Clase 1 - inicio</option>
-          <option>Clase 1 - final</option>
-          <option>Clase 2 - inicio</option>
-          <option>Clase 2 - final</option>
-          <option>Clase 3 - inicio</option>
-          <option>Clase 3 - final</option>
-          <option>Simulacro</option>
-        </select>
-      </div>
+      <!-- Programa y clase no se preguntan: salen del link de cada clase. -->
+      <input type="hidden" id="programa" name="entry.1120639932" disabled>
+      <input type="hidden" id="clase" name="entry.1985063158" disabled>
       <p class="error" id="error" role="alert" hidden></p>
       <button type="submit" id="enviar">Registrarme</button>
       <p class="frase">Da el primer paso hoy: tu meta se construye clase a clase.</p>
@@ -115,8 +88,8 @@ button:disabled{opacity:.6;cursor:wait}
   var q = new URLSearchParams(location.search);
   var programa = PROGRAMAS[(q.get("p") || "").toLowerCase()];
   var clase = CLASES[(q.get("c") || "").toLowerCase()];
-  if (programa) { $("programa").value = programa; $("campo-programa").hidden = true; }
-  if (clase) { $("clase").value = clase; $("campo-clase").hidden = true; }
+  if (programa) { $("programa").value = programa; $("programa").disabled = false; }
+  if (clase) { $("clase").value = clase; $("clase").disabled = false; }
   var partes = [programa, clase ? clase.split(" - ")[0] : ""].filter(Boolean);
   if (partes.length) { $("tag").textContent = partes.join(" · "); $("tag").hidden = false; }
 
