@@ -81,8 +81,9 @@ button:disabled{opacity:.6;cursor:wait}
 <script>
 (function () {
   "use strict";
-  // Link por clase: ?p=serums&c=1i  (1i, 1f, 2i, 2f, 3i, 3f, sim)
-  var PROGRAMAS = { serums: "SERUMS", residentado: "Residentado", enam: "ENAM" };
+  // Link por clase: ?p=residentado&c=1i  (1i, 1f, 2i, 2f, 3i, 3f, sim)
+  // El texto de cada programa tiene que existir igual en la pregunta «Programa» del formulario.
+  var PROGRAMAS = { serums: "SERUMS", residentado: "Residentado 2027", enam: "ENAM" };
   var CLASES = { "1i": "Clase 1 - inicio", "1f": "Clase 1 - final", "2i": "Clase 2 - inicio", "2f": "Clase 2 - final", "3i": "Clase 3 - inicio", "3f": "Clase 3 - final", "sim": "Simulacro" };
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
